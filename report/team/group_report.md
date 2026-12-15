@@ -1,47 +1,58 @@
-# Báo cáo gửi đội mô hình — Nhóm <tên>
+# Báo cáo gửi đội mô hình — Nhóm TVA
 
 Một trang. Chỉ ghi số tổng hợp; không dán ảnh, nhãn hay số liệu từng hộp của dữ liệu VinFast.
 
+> **Trạng thái bản nháp (Ánh, P4):** đã điền các phần có số đo của nhóm. Số liệu T2–T3 lấy từ `ket-qua/metrics_repro.md` và `ket-qua/slices.md` của Việt. `ket-qua/triage.json` đã hợp nhất 40/40: #1–14 và #28–40 lấy từ bản nhóm đã commit, #15–27 là phần của Ánh. Còn chờ: mục Căn cứ sửa nhãn (Tâm, P3, sau khi chốt `fixes.csv`) và Recall có trọng số theo class (Việt, P1).
+
 ## Kết luận ngắn (2 câu)
 
-…
+Phần recall giảm từ v1 sang v2 là do mô hình chứ không do nhãn. Trên cùng bộ nhãn và cùng frame, v2 bỏ sót 245 hộp mà v1 đã khớp, và không khớp thêm được hộp nào mà v1 bỏ sót; 210/245 hộp mất thuộc class 5. Lỗi nhãn, mất điểm LiDAR theo vùng và lệch frame có thật, nhưng chúng làm cả hai bản lỗi như nhau, nên không giải thích được phần chênh lệch. Ý "v2 ổn định hơn ở xe lớn" cũng không đúng: với hộp nhãn dài từ 5,5 m, recall giữ nguyên 85,7% (263/307) ở cả hai bản, còn IDSW tăng từ 0 lên 3.
 
 ## Suy giảm recall và phân loại nguyên nhân
 
-Recall gộp v1 = … (TP / số hộp nhãn), v2 = … (TP / số hộp nhãn). Chênh lệch = … điểm phần trăm.
+Recall gộp v1 = 83,4% (5683 / 6816 hộp nhãn), v2 = 79,8% (5438 / 6816 hộp nhãn). Chênh lệch = −3,6 điểm phần trăm, đúng với số đội mô hình công bố. Kết luận giữ nguyên khi đổi ngưỡng: với IoU 0,5, v1 = 82,1% (5598/6816) và v2 = 78,6% (5359/6816).
 
 | Nguyên nhân | Số episode trong mẫu v2 | Số đã phân loại dùng làm mẫu số |
 | --- | --- | --- |
-| MDL | | |
-| LBL | | |
-| SNS | | |
-| PRC | | |
+| MDL | 18 | 40 |
+| LBL | 6 | 40 |
+| SNS | 14 | 40 |
+| PRC | 2 | 40 |
 
-Nếu ước lượng phần chênh lệch recall theo nguyên nhân, ghi cách so cùng hộp và frame giữa hai bản, cách xử lý mẫu ưu tiên loại lỗi và giả định còn lại. Ghi “chưa đủ chứng cứ để quy phần chênh lệch” khi dữ liệu chỉ hỗ trợ mô tả mẫu v2.
+**Cách quy phần chênh lệch recall.** Nhóm so từng hộp nhãn ở cùng frame giữa hai bản, vì nhãn và dữ liệu của v1 và v2 giống hệt nhau. Có 245 hộp được v1 khớp mà v2 không khớp, và 0 hộp theo chiều ngược lại. Như vậy 245 = 5683 − 5438, tức toàn bộ phần chênh lệch TP. Trong 245 hộp này, 210 là class 5, 21 là class 1 và 14 là class 4. Trung vị là 50 điểm LiDAR, chỉ 2/245 hộp có dưới 8 điểm, và trung vị khoảng cách là 22 m. Đây là những hộp dễ thấy, nên không phải lỗi cảm biến. Một lỗi nhãn làm sai cả hai bản như nhau, nên không tạo ra chênh lệch giữa hai bản.
+
+**Giới hạn.** Cách so này chỉ quy phần *chênh lệch* v1 → v2. Nó không cho biết bao nhiêu phần trong 1133 hộp mà cả hai bản cùng bỏ sót là do nhãn, cảm biến hay quy trình. Mẫu 40 ưu tiên loại id/cls/yaw/size (24/40), nên tỉ lệ nguyên nhân trong mẫu không đại diện cho toàn bộ 1009 episode của v2.
 
 ## Căn cứ sửa nhãn
 
-Ghi số thứ tự thao tác trong `fixes.csv`, lý do và phép đo LiDAR đã kiểm. Ghi phần chất lượng nhãn khôi phục khi coach trả kết quả.
+*(Tâm, P3, điền sau khi chốt `fixes.csv`.)* Từ phần phân loại của Ánh có 3 ứng viên với căn cứ LiDAR:
+
+- **Nhãn trùng 1 frame ở sequence_05.** Nhãn thừa trùng một track khác: cùng 62 điểm, cùng 63 m. Thao tác: `delete_label`.
+- **Nhãn trùng 5 frame ở sequence_01.** Hai nhãn chồng nhau, IoU 0,88–0,96, cùng số điểm ở 5/5 frame. Thao tác: `delete_label`.
+- **Class sai ở sequence_05.** Hộp 4,42 × 1,73 × 1,41 m có 976 điểm, khớp trung vị class 1 nhưng bị gán class 2. Thao tác: `set_class`.
 
 ## Phát hiện
 
 | # | Nguyên nhân gốc | Bằng chứng (số) | Khuyến nghị | Ưu tiên |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
+| 1 | MDL: v2 suy giảm trên class 5 | Recall class 5: v1 84,5% (441/522), v2 44,3% (231/522). Các class 1–4 giảm không quá 1,1 điểm. 210/245 hộp mất thuộc class 5. Với hộp class 5 có từ 8 điểm trở lên, recall vẫn giảm từ 94,5% (433/458) xuống 49,1% (225/458), nên đây không phải do thiếu điểm. Mức giảm lặp lại ở cả 5 sequence | Kiểm lại dữ liệu huấn luyện và ngưỡng score của class 5 trong v2, và thêm recall theo class vào thẻ phát hành | Cao |
+| 2 | MDL: liên kết track của v2 kém hơn | IDSW tăng từ 49 lên 94 (đếm liền kề: 27 lên 51). Episode `id` tăng từ 55 lên 124. Trong mẫu có 3 lần v2 tráo ID giữa hai vật cách nhau 3,4–6,0 m mà v1 giữ đúng | So tham số liên kết và gating của tracker v2 với v1 | Cao |
+| 3 | MDL: kích thước và hướng của v2 | Episode `size` tăng từ 6 lên 36 (30 episode mới đều ở class 3). Episode `yaw` tăng từ 5 lên 13 (7 episode mới ở class 4) | Kiểm đầu hồi quy kích thước của class 3 và hướng của class 4 | Trung bình |
+| 4 | SNS: mất điểm LiDAR theo cung góc | Có 4 đoạn mà một cung khoảng 120° gần như không có điểm (0–11 điểm mỗi 30°, so với khoảng 90–700 ở frame thường): sequence_01 frame 40–54, sequence_03 frame 38–50, sequence_04 frame 10–24, sequence_05 frame 38–52. Trong số 1133 hộp mà cả hai bản cùng bỏ sót, 603 hộp có 0 điểm | Gắn cờ các frame này trong đánh giá, và báo đội cảm biến kiểm tra | Trung bình |
+| 5 | PRC: nhãn lệch 1 frame sau khoảng đứt | Ở sequence_03 frame 22–30, recall của cả hai bản chỉ còn 7,6% (9/118), và v1 có 130 FP. Ở frame 22, 31/35 hộp nhãn khớp dữ liệu của frame 23, chỉ 2/35 khớp frame 22 | Kiểm lại bước ghép nhãn với frame sau khoảng đứt, và loại đoạn này khỏi đánh giá đến khi sửa | Cao |
+| 6 | LBL: nhãn trùng và class sai | Hai nhãn chồng nhau trên một vật (IoU 0,88–0,96), làm v1 và v2 cùng đổi ID | Thêm kiểm tra nhãn chồng (IoU > 0,8 cùng frame) trước khi đóng job | Trung bình |
 
 ## Recall có trọng số theo class
 
-Ghi trọng số dương của từng class nhãn và lý do chọn. Dùng cùng bộ trọng số cho v1 và v2.
+*(Việt, P1, điền.)* Ghi trọng số dương của từng class nhãn và lý do chọn. Dùng cùng bộ trọng số cho v1 và v2.
 
 | Phiên bản | Tổng trọng số hộp nhãn đã khớp | Tổng trọng số mọi hộp nhãn | Recall có trọng số |
 | --- | --- | --- | --- |
 | v1 | | | |
 | v2 | | | |
 
-So với recall thường, mức chênh lệch v1 → v2 thay đổi thế nào? Báo IDSW riêng theo số lần đổi ID.
+So với recall thường, mức chênh lệch v1 → v2 thay đổi thế nào? Báo IDSW riêng: v1 = 49, v2 = 94 lần đổi ID (cách đếm của đội mô hình).
 
-## Quyết định: Release / Hold / Rework — điều kiện: …
+## Quyết định: Rework mô hình v2 — điều kiện: recall class 5 của v2 không thấp hơn v1 quá 2 điểm phần trăm, và IDSW không cao hơn v1, đo bằng cùng giao thức
 
 Chi tiết trong `ket-qua/decision.md`.
