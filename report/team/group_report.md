@@ -1,4 +1,4 @@
-# Báo cáo gửi đội mô hình — Nhóm <tên>
+# Báo cáo gửi đội mô hình — Nhóm TVA
 
 Một trang. Chỉ ghi số tổng hợp; không dán ảnh, nhãn hay số liệu từng hộp của dữ liệu VinFast.
 
@@ -21,7 +21,14 @@ Nếu ước lượng phần chênh lệch recall theo nguyên nhân, ghi cách 
 
 ## Căn cứ sửa nhãn
 
-Ghi số thứ tự thao tác trong `fixes.csv`, lý do và phép đo LiDAR đã kiểm. Ghi phần chất lượng nhãn khôi phục khi coach trả kết quả.
+Tổng cộng **30/30 thao tác** trong `ket-qua/fixes.csv` (kiểm định `checkFixRows` đạt `0` lỗi, thực hiện hoàn toàn dựa trên `labels.csv`, `support.csv`, `ego.json` và đám mây điểm BEV; **tuyệt đối không đối chiếu hay sửa theo dự đoán `v2`**):
+
+- **Dòng #1–#4 (`split`, 4 thao tác, 38 frame liên quan):** Tách các track nhãn có bước nhảy động học bất thường trên 3 frame liên tiếp không qua khoảng đứt (sai số ngoại suy vận tốc hằng `> 8–12 m/frame` kèm nhảy kích thước `> 1,3x`, lật hướng `> 60°` hoặc đổi class).
+- **Dòng #5–#11 (`merge`, 7 thao tác, 116 frame liên quan):** Gộp các cặp track nhãn bị đứt đoạn qua `1–2` frame không có khoảng đứt dữ liệu khi cùng class, biên có `>= 8` điểm LiDAR, sai số vị trí ngoại suy `< 1,0 m`, tỉ lệ kích thước `< 1,15` và lệch hướng `< 25°`.
+- **Dòng #12–#19 (`set_class`, 8 thao tác, 65 frame liên quan):** Chuẩn hóa class cho các track đủ điểm (`>= 10` điểm LiDAR) bị đổi class nội bộ qua nhiều frame hoặc lệch hẳn so với kích thước vật lý thực đo của class trên LiDAR.
+- **Dòng #20–#30 (`set_size`, 11 thao tác, 58 frame lỗi kích thước):** Chuẩn hóa `(l, w, h)` bằng trung vị thực đo từ chính các frame có `>= 8` điểm LiDAR của track đó cho các track bị trôi/nhảy kích thước nội bộ (`>= 2` frame lệch `>= 1,50x` hoặc `>= 3` frame lệch `>= 1,35x`).
+- **Quyết định bảo thủ với các hộp `0` điểm LiDAR:** Không dùng `delete_label` khi chưa chứng minh tia LiDAR quét xuyên qua không vật cản, nhằm tránh xóa nhầm xe thật bị che khuất (`SNS`, đã ghi nhận 8 ca trong mẫu T4).
+- **Chất lượng nhãn khôi phục:** `[Chờ kết quả tổng hợp coach trả sau khi nộp tag fixes-d28 ở phút 110]`.
 
 ## Phát hiện
 
