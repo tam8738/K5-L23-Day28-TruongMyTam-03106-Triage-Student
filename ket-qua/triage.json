@@ -6,8 +6,8 @@
   },
   {
     "ep": "02-id-P20026-3",
-    "root_cause": "LBL",
-    "evidence": "Track dự đoán P20026 chạy liên tục qua cụm trung vị 33 điểm ở 29.7 m, nhưng phía nhãn bị tách thành L1114 (kết thúc frame 2) và L1126 (bắt đầu frame 2, chồng 1 frame) -> lỗi đứt track nhãn (LBL)."
+    "root_cause": "MDL",
+    "evidence": "P20026 chuyển từ L1126 (frame 2) sang L1118 (frame 3–4), còn P20018 đi theo chiều ngược lại. L1118 và L1126 là hai xe cùng làn, cách nhau 3,4 m. Nhãn của từng track liền mạch, mỗi frame dịch 7–9 m và không nhảy chéo. Hộp có trung vị 33 điểm, cách 29,7 m. v1 giữ đúng ID cho cả hai xe ở frame 2–4, nên đây là lỗi liên kết track của v2 (MDL). Đã sửa từ LBL sau phản biện chéo."
   },
   {
     "ep": "01-yaw-L1244-23",
@@ -42,7 +42,7 @@
   {
     "ep": "02-id-P20092-22",
     "root_cause": "MDL",
-    "evidence": "Hai track nhãn L1213 và L1105 cùng tồn tại song song (3 frame chồng) trên trung vị 52 điểm ở 38.6 m, nhưng tracker v2 P20092 gộp/nhảy ID từ L1213 sang L1105 ở frame 22 (v1 tách đúng 2 track) -> lỗi tracker mô hình (MDL)."
+    "evidence": "P20092 khớp L1212 ở frame 12–21 (xe chạy theo hướng +y, x ≈ 3,7 m), rồi từ frame 22 khớp L1177 (xe ngược chiều, x ≈ 0 m), lúc hai xe cách nhau 4,5 m. Hộp có trung vị 52 điểm, cách 38,6 m. v1 giữ hai ID riêng: P20100 cho L1212 và P20076 cho L1177. Nhãn của cả hai track liền mạch, nên đây là lỗi tracker của v2 (MDL)."
   },
   {
     "ep": "02-id-L1120-6",
@@ -61,13 +61,13 @@
   },
   {
     "ep": "02-id-L1103-5",
-    "root_cause": "SNS",
-    "evidence": "Track nhãn bị đứt khớp 3 frame từ 1 đến 5 do điểm LiDAR rớt xuống min 12 điểm ở 39.9 m (bị che khuất 2 frame) rồi mới khớp lại bằng ID mới -> giới hạn cảm biến (SNS)."
+    "root_cause": "MDL",
+    "evidence": "v2 bỏ sót track class 4 ở frame 2–4 (12–23 điểm, 48–63 m), rồi bắt lại ở frame 5 với ID mới (P20050 thay cho P20014). v1 khớp cả 3 frame với một ID P20014 trên cùng dữ liệu, nên điểm thưa không giải thích được lỗi. Mã thay thế là SNS; phép đo phân biệt là v1 bắt được với cùng số điểm. Đã sửa từ SNS sau phản biện chéo."
   },
   {
     "ep": "05-id-P20309-33",
-    "root_cause": "MDL",
-    "evidence": "Tracker P20309 chuyển khớp từ L1363 (kết thúc frame 25) sang L1386 (bắt đầu frame 26, chồng 0 frame) với 12 điểm ở 52.7 m; chọn tạm MDL, cần kiểm quỹ đạo hai track nhãn quanh frame 33 trên BEV để phân biệt LBL (đứt track) vs MDL (nhầm ID)."
+    "root_cause": "LBL",
+    "evidence": "Hai xe ở hai làn cạnh nhau, x ≈ −8 m và x ≈ −4 m. Ở frame 33, hai nhãn tráo làn: L1423 nhảy từ x = −8,3 sang −4,5, còn L1427 nhảy từ x = −4,4 sang −8,5. Mỗi xe vẫn chạy thẳng trong làn của nó. Cả v1 lẫn v2 giữ một ID dự đoán cho mỗi làn (v1: P20310 ở làn −8 m), nên episode này xuất hiện ở cả hai bản. Hộp có 12 điểm, cách 52,7 m. Đã sửa từ MDL sau phản biện chéo."
   },
   {
     "ep": "02-id-P20042-6",

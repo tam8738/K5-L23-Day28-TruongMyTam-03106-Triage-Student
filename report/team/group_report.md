@@ -12,9 +12,9 @@ Recall gộp v1 = 83,4% (5683 / 6816 hộp nhãn), v2 = 79,8% (5438 / 6816 hộp
 
 | Nguyên nhân | Số episode trong mẫu v2 | Số đã phân loại dùng làm mẫu số |
 | --- | --- | --- |
-| MDL | 18 | 40 |
+| MDL | 19 | 40 |
 | LBL | 6 | 40 |
-| SNS | 14 | 40 |
+| SNS | 13 | 40 |
 | PRC | 2 | 40 |
 
 **Cách quy phần chênh lệch recall.** Nhóm so từng hộp nhãn ở cùng frame giữa hai bản, vì nhãn và dữ liệu của v1 và v2 giống hệt nhau. Có 245 hộp được v1 khớp mà v2 không khớp, và 0 hộp theo chiều ngược lại. Như vậy 245 = 5683 − 5438, tức toàn bộ phần chênh lệch TP. Trong 245 hộp này, 210 là class 5, 21 là class 1 và 14 là class 4. Trung vị là 50 điểm LiDAR, chỉ 2/245 hộp có dưới 8 điểm, và trung vị khoảng cách là 22 m. Đây là những hộp dễ thấy, nên không phải lỗi cảm biến. Một lỗi nhãn làm sai cả hai bản như nhau, nên không tạo ra chênh lệch giữa hai bản.
@@ -30,6 +30,10 @@ Tổng cộng **30/30 thao tác** trong `ket-qua/fixes.csv` (đã chốt và n�
 - **Dòng #12–#19 (`set_class`, 8 thao tác, 65 frame liên quan):** Chuẩn hóa class cho các track đủ điểm (`>= 10` điểm LiDAR) bị đổi class nội bộ qua nhiều frame hoặc lệch hẳn so với kích thước vật lý thực đo của class trên LiDAR.
 - **Dòng #20–#30 (`set_size`, 11 thao tác, 58 frame lỗi kích thước):** Chuẩn hóa `(l, w, h)` bằng trung vị thực đo từ chính các frame có `>= 8` điểm LiDAR của track đó cho các track bị trôi/nhảy kích thước nội bộ (`>= 2` frame lệch `>= 1,50x` hoặc `>= 3` frame lệch `>= 1,35x`).
 - **Quyết định bảo thủ với các hộp `0` điểm LiDAR & các ca trùng ngoài 30 thao tác:** Không dùng `delete_label` cho các hộp `0` điểm khi chưa chứng minh tia LiDAR quét xuyên qua không vật cản, nhằm tránh xóa nhầm xe thật bị che khuất (`SNS`); các ca nhãn chồng lấn (`IoU > 0,8`) nằm ngoài hạn mức 30 thao tác được chuyển thành khuyến nghị kiểm tra tự động trước khi đóng job (Phát hiện #6).
+- **Giới hạn đã nhận ra sau khi nộp (không sửa được vì `fixes.csv` chỉ nộp một lần):**
+  - 3/4 thao tác `split` (track 1243 và 1267 ở frame 23, track 1297 ở frame 31) nằm ở ranh giới đoạn nhãn lệch 1 frame của sequence_03 (frame 22–30). Bước nhảy ở đây có thể do lệch frame (PRC) chứ không do lỗi ID. Công cụ `label_qc.py` cũng đánh dấu 2 trong số đó là cảnh báo `frame_shift`, và khuyên kiểm quy trình trước khi tách.
+  - Hai thao tác `merge` ở sequence_01 (1339 với 1404, 1350 với 1385) nối các track nằm trên cùng một vật đứng yên. Các cặp nhãn trùng ở đây (IoU 0,88–0,96) vẫn còn sau khi gộp.
+  - Hai lỗi nhãn đã gán LBL trong `triage.json` chưa có thao tác sửa: class sai của L1199 (sequence_05) và nhãn trùng 1 frame L1459 (sequence_05).
 - **Chất lượng nhãn khôi phục:** `[Chờ kết quả tổng hợp coach trả sau khi nộp tag fixes-d28 ở phút 110]`.
 
 ## Phát hiện
@@ -37,7 +41,7 @@ Tổng cộng **30/30 thao tác** trong `ket-qua/fixes.csv` (đã chốt và n�
 | # | Nguyên nhân gốc | Bằng chứng (số) | Khuyến nghị | Ưu tiên |
 | --- | --- | --- | --- | --- |
 | 1 | MDL: v2 suy giảm trên class 5 | Recall class 5: v1 84,5% (441/522), v2 44,3% (231/522). Các class 1–4 giảm không quá 1,1 điểm. 210/245 hộp mất thuộc class 5. Với hộp class 5 có từ 8 điểm trở lên, recall vẫn giảm từ 94,5% (433/458) xuống 49,1% (225/458), nên đây không phải do thiếu điểm. Mức giảm lặp lại ở cả 5 sequence | Kiểm lại dữ liệu huấn luyện và ngưỡng score của class 5 trong v2, và thêm recall theo class vào thẻ phát hành | Cao |
-| 2 | MDL: liên kết track của v2 kém hơn | IDSW tăng từ 49 lên 94 (đếm liền kề: 27 lên 51). Episode `id` tăng từ 55 lên 124. Trong mẫu có 3 lần v2 tráo ID giữa hai vật cách nhau 3,4–6,0 m mà v1 giữ đúng | So tham số liên kết và gating của tracker v2 với v1 | Cao |
+| 2 | MDL: liên kết track của v2 kém hơn | IDSW tăng từ 49 lên 94 (đếm liền kề: 27 lên 51). Episode `id` tăng từ 55 lên 124. Trong mẫu có 4 lần v2 tráo ID giữa hai vật cách nhau 3,4–6,0 m mà v1 giữ đúng | So tham số liên kết và gating của tracker v2 với v1 | Cao |
 | 3 | MDL: kích thước và hướng của v2 | Episode `size` tăng từ 6 lên 36 (30 episode mới đều ở class 3). Episode `yaw` tăng từ 5 lên 13 (7 episode mới ở class 4) | Kiểm đầu hồi quy kích thước của class 3 và hướng của class 4 | Trung bình |
 | 4 | SNS: mất điểm LiDAR theo cung góc | Có 4 đoạn mà một cung khoảng 120° gần như không có điểm (0–11 điểm mỗi 30°, so với khoảng 90–700 ở frame thường): sequence_01 frame 40–54, sequence_03 frame 38–50, sequence_04 frame 10–24, sequence_05 frame 38–52. Trong số 1133 hộp mà cả hai bản cùng bỏ sót, 603 hộp có 0 điểm | Gắn cờ các frame này trong đánh giá, và báo đội cảm biến kiểm tra | Trung bình |
 | 5 | PRC: nhãn lệch 1 frame sau khoảng đứt | Ở sequence_03 frame 22–30, recall của cả hai bản chỉ còn 7,6% (9/118), và v1 có 130 FP. Ở frame 22, 31/35 hộp nhãn khớp dữ liệu của frame 23, chỉ 2/35 khớp frame 22 | Kiểm lại bước ghép nhãn với frame sau khoảng đứt, và loại đoạn này khỏi đánh giá đến khi sửa | Cao |

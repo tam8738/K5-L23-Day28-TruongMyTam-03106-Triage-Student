@@ -9,7 +9,7 @@
 - **Chuẩn bị & lấy mẫu:** Giải nén gói thực hành, kiểm tra môi trường bằng `check_setup.py` (`Sẵn sàng.`) và sinh mẫu cố định 40 episode cho mã nhóm `TVA` vào [ket-qua/sample40.json](../../ket-qua/sample40.json) (`19 id, 12 miss, 4 fp, 3 cls, 1 size, 1 yaw` trên tổng `1009` episode).
 - **T2 · Tái lập số liệu:** Chạy `evalkit` cho cả `v1` và `v2`, đối chiếu khớp 100% với `model_report.json`, kiểm tra độ nhạy với `--iou 0.5` và `--consecutive-idsw` và ghi đầy đủ tử số/mẫu số vào [ket-qua/metrics_repro.md](../../ket-qua/metrics_repro.md).
 - **T3 · Cắt lát và phân tích theo thời gian:** Tính toán và ghi nhận các lát khoảng cách, class, số điểm LiDAR `< 8`, gần khoảng đứt dữ liệu, lát chéo (`Class 5 & >= 8 điểm`, xe lớn `l >= 5,5 m`) và diễn biến theo phân đoạn frame vào [ket-qua/slices.md](../../ket-qua/slices.md).
-- **T4 · Phân loại mẫu:** Đóng góp phần `#1–14` ban đầu trong [ket-qua/triage.json](../../ket-qua/triage.json) và tiếp nhận phản biện chéo của Ánh tại các mục `#2, #9, #13, #14` (trong bản hợp nhất `18 MDL, 14 SNS, 6 LBL, 2 PRC`).
+- **T4 · Phân loại mẫu:** Đóng góp phần `#1–14` ban đầu trong [ket-qua/triage.json](../../ket-qua/triage.json) và tiếp nhận phản biện chéo của Ánh tại các mục `#2, #9, #13, #14` (trong bản hợp nhất `19 MDL, 13 SNS, 6 LBL, 2 PRC`).
 - **T6 · Recall có trọng số theo class:** Tính toán và điền mục *Recall có trọng số theo class* với bộ trọng số `(1, 1, 1, 2, 2)` (ưu tiên nhóm VRU `class 4–5`) cùng số đếm IDSW tách riêng vào [report/team/group_report.md](group_report.md).
 
 ## Kiểm chứng và điều đã học
