@@ -1,11 +1,13 @@
 # Thành viên và phân công · Day 28
 
-- Tên nhóm
-- Mã nhóm dùng cho evalkit và giao diện
+- Tên nhóm: TVA
+- Mã nhóm dùng cho evalkit và giao diện: TVA
 
 | Họ và tên | MSSV | Vai trò | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Lương Quốc Việt | 2A202603127 | P1 · Trưởng đánh giá | Dẫn T2–T3 (metrics_repro.md, slices.md), cài môi trường & sample40.json; T4 phân loại 14 episode + phản biện chéo ≥5; T5 tính Recall có trọng số theo class & hỗ trợ kiểm LiDAR; báo cáo cá nhân |
+| Trần Thị Ngọc Ánh | 2A202603157 | P2 · Trưởng phân loại + P4 · Trưởng báo cáo | Dẫn T4 (phân loại 13 episode + phản biện chéo ≥5, hợp nhất triage.json 40/40); dẫn T6 (group_report.md, decision.md, present.pdf); báo cáo cá nhân |
+| Trương Mỹ Tâm | 2A202603106 | P3 · Trưởng sửa nhãn + P5 · Điều phối & Git | Giữ TEAM.md, mốc giờ, bảo mật dữ liệu & push tag (fixes-d28, nop-d28); T4 phân loại 13 episode + phản biện chéo ≥5; dẫn T5 (fixes.csv ≤30 thao tác có bằng chứng LiDAR) & mục Căn cứ sửa nhãn; báo cáo cá nhân |
 
 | Mã | Vai trò | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
