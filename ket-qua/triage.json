@@ -1,0 +1,202 @@
+[
+  {
+    "ep": "04-id-L1183-21",
+    "root_cause": "SNS",
+    "evidence": "Track nhãn bị đứt khớp 10 frame từ 10 đến 21 do điểm LiDAR rớt xuống min 0 điểm ở 19.6 m (mật độ điểm thưa, v1 cũng mất/đổi ID) rồi mới khớp lại bằng ID mới -> giới hạn cảm biến (SNS)."
+  },
+  {
+    "ep": "02-id-P20026-3",
+    "root_cause": "LBL",
+    "evidence": "Track dự đoán P20026 chạy liên tục qua cụm trung vị 33 điểm ở 29.7 m, nhưng phía nhãn bị tách thành L1114 (kết thúc frame 2) và L1126 (bắt đầu frame 2, chồng 1 frame) -> lỗi đứt track nhãn (LBL)."
+  },
+  {
+    "ep": "01-yaw-L1244-23",
+    "root_cause": "LBL",
+    "evidence": "Hướng hộp nhãn lật/ngược với quỹ đạo di chuyển (nhảy hướng nhãn 179.3°, lệch chiều chạy 179°) dù có trung vị 148 điểm LiDAR ở 28.8 m -> lỗi hướng nhãn (LBL)."
+  },
+  {
+    "ep": "01-size-L1411-49",
+    "root_cause": "MDL",
+    "evidence": "Nhãn class 3 ổn định (nhảy 0.0 m², lwh [7.0, 2.5, 3.5]) ở 31.5 m với trung vị 188 điểm LiDAR (min 188), v1 khớp 1/1 frame nhưng v2 ước lượng sai lwh [4.31, 2.55, 3.53] -> lỗi mô hình (MDL)."
+  },
+  {
+    "ep": "04-id-L1239-21",
+    "root_cause": "SNS",
+    "evidence": "Track nhãn bị đứt khớp 3 frame từ 17 đến 21 do điểm LiDAR rớt xuống min 0 điểm ở 43.1 m (bị che khuất 3 frame, v1 cũng mất/đổi ID) rồi mới khớp lại bằng ID mới -> giới hạn cảm biến (SNS)."
+  },
+  {
+    "ep": "01-cls-L1385-50",
+    "root_cause": "MDL",
+    "evidence": "Nhãn class 1 nhất quán suốt 12 frame với lwh [3.87, 2.11, 2.22] (gần chuẩn class 1: log-dist 0.42), trung vị 158 điểm LiDAR ở 34.1 m; v1 đoán đúng class 1/6 frame nhưng v2 nhầm sang class 2 (score 0.925) -> lỗi mô hình (MDL)."
+  },
+  {
+    "ep": "04-id-L1239-25",
+    "root_cause": "SNS",
+    "evidence": "Track nhãn bị đứt khớp 3 frame từ 21 đến 25 do điểm LiDAR rớt xuống min 0 điểm ở 31.4 m (bị che khuất 2 frame, v1 cũng mất/đổi ID) rồi mới khớp lại bằng ID mới -> giới hạn cảm biến (SNS)."
+  },
+  {
+    "ep": "01-id-L1434-58",
+    "root_cause": "MDL",
+    "evidence": "Track nhãn L1434 di chuyển mượt (0.0 m/s, nhảy kích thước 0.44 m²) với trung vị 157 điểm LiDAR (min 157) ở 34.1 m; đổi pred ID từ 57 sang 58 (khoảng cách 1 frame, ID [20260, 20318]; v1 cũng đổi) -> lỗi tracker mô hình (MDL)."
+  },
+  {
+    "ep": "02-id-P20092-22",
+    "root_cause": "MDL",
+    "evidence": "Hai track nhãn L1213 và L1105 cùng tồn tại song song (3 frame chồng) trên trung vị 52 điểm ở 38.6 m, nhưng tracker v2 P20092 gộp/nhảy ID từ L1213 sang L1105 ở frame 22 (v1 tách đúng 2 track) -> lỗi tracker mô hình (MDL)."
+  },
+  {
+    "ep": "02-id-L1120-6",
+    "root_cause": "MDL",
+    "evidence": "Track nhãn L1120 di chuyển mượt (1.2 m/s, nhảy kích thước 0.28 m²) với trung vị 50 điểm LiDAR (min 50) ở 30.8 m; đổi pred ID từ 5 sang 6 (khoảng cách 1 frame, ID [20021, 20042]; v1 giữ ổn định) -> lỗi tracker mô hình (MDL)."
+  },
+  {
+    "ep": "01-cls-L1404-50",
+    "root_cause": "MDL",
+    "evidence": "Nhãn class 2 nhất quán suốt 12 frame với lwh [4.01, 2.07, 2.23] (gần chuẩn class 2: log-dist 0.42), trung vị 157 điểm LiDAR ở 34.2 m; v1 đoán đúng class 2/9 frame nhưng v2 nhầm sang class 1 (score 0.936) -> lỗi mô hình (MDL)."
+  },
+  {
+    "ep": "03-id-L1262-46",
+    "root_cause": "SNS",
+    "evidence": "Track nhãn bị đứt khớp 8 frame từ 37 đến 46 do điểm LiDAR rớt xuống min 0 điểm ở 9.3 m (mật độ điểm thưa, v1 cũng mất/đổi ID) rồi mới khớp lại bằng ID mới -> giới hạn cảm biến (SNS)."
+  },
+  {
+    "ep": "02-id-L1103-5",
+    "root_cause": "SNS",
+    "evidence": "Track nhãn bị đứt khớp 3 frame từ 1 đến 5 do điểm LiDAR rớt xuống min 12 điểm ở 39.9 m (bị che khuất 2 frame) rồi mới khớp lại bằng ID mới -> giới hạn cảm biến (SNS)."
+  },
+  {
+    "ep": "05-id-P20309-33",
+    "root_cause": "MDL",
+    "evidence": "Tracker P20309 chuyển khớp từ L1363 (kết thúc frame 25) sang L1386 (bắt đầu frame 26, chồng 0 frame) với 12 điểm ở 52.7 m; chọn tạm MDL, cần kiểm quỹ đạo hai track nhãn quanh frame 33 trên BEV để phân biệt LBL (đứt track) vs MDL (nhầm ID)."
+  },
+  {
+    "ep": "02-id-P20042-6",
+    "root_cause": "LBL",
+    "evidence": "Track dự đoán P20042 chạy liên tục qua cụm trung vị 52 điểm ở 30.8 m, nhưng phía nhãn bị tách thành L1143 (kết thúc frame 4) và L1148 (bắt đầu frame 5, chồng 0 frame) -> lỗi đứt track nhãn (LBL)."
+  },
+  {
+    "ep": "03-id-L1262-51",
+    "root_cause": "SNS",
+    "evidence": "Track nhãn bị đứt khớp 4 frame từ 46 đến 51 do điểm LiDAR rớt xuống min 0 điểm ở 9.5 m (mật độ điểm thưa, v1 cũng mất/đổi ID) rồi mới khớp lại bằng ID mới -> giới hạn cảm biến (SNS)."
+  },
+  {
+    "ep": "01-id-L1228-26",
+    "root_cause": "MDL",
+    "evidence": "Track nhãn L1228 di chuyển mượt (14.6 m/s, nhảy kích thước 1.37 m²) với trung vị 79 điểm LiDAR (min 79) ở 41.1 m; đổi pred ID từ 25 sang 26 (khoảng cách 1 frame, ID [20007, 20122]; v1 giữ ổn định) -> lỗi tracker mô hình (MDL)."
+  },
+  {
+    "ep": "05-id-L1231-18",
+    "root_cause": "MDL",
+    "evidence": "Track nhãn L1231 di chuyển mượt (1.4 m/s, nhảy kích thước 0.9 m²) với trung vị 190 điểm LiDAR (min 190) ở 32.9 m; đổi pred ID từ 15 sang 18 (khoảng cách 3 frame, ID [20120, 20179]; v1 giữ ổn định) -> lỗi tracker mô hình (MDL)."
+  },
+  {
+    "ep": "02-id-L1126-3",
+    "root_cause": "MDL",
+    "evidence": "Track nhãn L1126 di chuyển mượt (0.3 m/s, nhảy kích thước 0.22 m²) với trung vị 37 điểm LiDAR (min 37) ở 29.1 m; đổi pred ID từ 2 sang 3 (khoảng cách 1 frame, ID [20018, 20026]; v1 giữ ổn định) -> lỗi tracker mô hình (MDL)."
+  },
+  {
+    "ep": "05-id-L1447-33",
+    "root_cause": "SNS",
+    "evidence": "Track nhãn bị đứt khớp 1 frame từ 31 đến 33 do điểm LiDAR rớt xuống min 54 điểm ở 59.7 m (bị che khuất 1 frame, v1 cũng mất/đổi ID) rồi mới khớp lại bằng ID mới -> giới hạn cảm biến (SNS)."
+  },
+  {
+    "ep": "01-id-P20260-56",
+    "root_cause": "MDL",
+    "evidence": "Hai track nhãn L1355 và L1378 cùng tồn tại song song (17 frame chồng) trên trung vị 107 điểm ở 34.4 m, nhưng tracker v2 P20260 gộp/nhảy ID từ L1355 sang L1378 ở frame 56 (v1 tách đúng 2 track) -> lỗi tracker mô hình (MDL)."
+  },
+  {
+    "ep": "05-cls-L1199-8",
+    "root_cause": "LBL",
+    "evidence": "Kích thước hộp nhãn [4.42, 1.73, 1.41] khớp với class 1 (khoảng cách log 0.10 so với 0.68 của class 2), và cả v1 lẫn v2 đều dự đoán class 1 trên 466 điểm ở 24.8 m -> lỗi nhãn sai class (LBL)."
+  },
+  {
+    "ep": "01-id-L1350-40",
+    "root_cause": "MDL",
+    "evidence": "Track nhãn L1350 di chuyển mượt (0.1 m/s, nhảy kích thước 0.68 m²) với trung vị 94 điểm LiDAR (min 56) ở 42.2 m; đổi pred ID từ 39 sang 40 (khoảng cách 1 frame, ID [20223, 20231]; v1 cũng đổi) -> lỗi tracker mô hình (MDL)."
+  },
+  {
+    "ep": "02-id-L1319-46",
+    "root_cause": "MDL",
+    "evidence": "Track nhãn L1319 di chuyển mượt (0.9 m/s, nhảy kích thước 0.11 m²) với trung vị 13 điểm LiDAR (min 13) ở 44.4 m; đổi pred ID từ 40 sang 46 (khoảng cách 6 frame, ID [20203, 20221]; v1 giữ ổn định) -> lỗi tracker mô hình (MDL)."
+  },
+  {
+    "ep": "04-miss-L1133-1",
+    "root_cause": "MDL",
+    "evidence": "Hộp nhãn class 5 ở 18.6 m có trung vị 92 điểm LiDAR (min 55) trong 3 frame, nhãn ổn định (nhảy kích thước 0.0 m², nhảy hướng 6.0°); v1 khớp 3/3 frame nhưng v2 bỏ sót -> lỗi mô hình (MDL)."
+  },
+  {
+    "ep": "05-miss-L1488-39",
+    "root_cause": "SNS",
+    "evidence": "Vật ở 38.0 m chỉ có trung vị 0 điểm LiDAR (min 0, max cả track 0, che khuất tia LiDAR 1/7 frame); cả v1 (0/7) và v2 đều bỏ sót 7 frame -> giới hạn cảm biến (SNS)."
+  },
+  {
+    "ep": "05-miss-L1545-45",
+    "root_cause": "SNS",
+    "evidence": "Vật ở 53.2 m chỉ có trung vị 0 điểm LiDAR (min 0, max cả track 7, che khuất tia LiDAR 1/4 frame); cả v1 (0/4) và v2 đều bỏ sót 4 frame -> giới hạn cảm biến (SNS)."
+  },
+  {
+    "ep": "04-miss-L1301-22",
+    "root_cause": "SNS",
+    "evidence": "Vật ở 34.9 m chỉ có trung vị 0 điểm LiDAR (min 0, max cả track 118, che khuất tia LiDAR 1/3 frame); cả v1 (0/3) và v2 đều bỏ sót 3 frame -> giới hạn cảm biến (SNS)."
+  },
+  {
+    "ep": "02-miss-L1103-2",
+    "root_cause": "MDL",
+    "evidence": "Hộp nhãn class 4 ở 55.4 m có trung vị 17 điểm LiDAR (min 12) trong 3 frame, nhãn ổn định (nhảy kích thước 0.26 m², nhảy hướng 9.7°); v1 khớp 3/3 frame nhưng v2 bỏ sót -> lỗi mô hình (MDL)."
+  },
+  {
+    "ep": "01-miss-L1386-45",
+    "root_cause": "SNS",
+    "evidence": "Vật ở 44.5 m chỉ có trung vị 0 điểm LiDAR (min 0, max cả track 1565, che khuất tia LiDAR 6/6 frame); cả v1 (0/6) và v2 đều bỏ sót 6 frame -> giới hạn cảm biến (SNS)."
+  },
+  {
+    "ep": "03-fp-P20138-22",
+    "root_cause": "PRC",
+    "evidence": "Xảy ra tại frame 22–24 (3 frame) nằm trong đoạn lệch đồng bộ ngay sau khoảng đứt dữ liệu, chồng cùng 87 episode khác trong cùng khung frame và cả v1 lẫn v2 đều lệch đồng loạt -> lỗi quy trình (PRC)."
+  },
+  {
+    "ep": "03-miss-L1335-39",
+    "root_cause": "SNS",
+    "evidence": "Vật ở 38.7 m chỉ có trung vị 0 điểm LiDAR (min 0, max cả track 32, che khuất tia LiDAR 12/12 frame); cả v1 (0/12) và v2 đều bỏ sót 12 frame -> giới hạn cảm biến (SNS)."
+  },
+  {
+    "ep": "04-miss-L1212-10",
+    "root_cause": "SNS",
+    "evidence": "Vật ở 45.8 m chỉ có trung vị 0 điểm LiDAR (min 0, max cả track 0, che khuất tia LiDAR 3/3 frame); cả v1 (0/3) và v2 đều bỏ sót 3 frame -> giới hạn cảm biến (SNS)."
+  },
+  {
+    "ep": "04-miss-L1182-20",
+    "root_cause": "SNS",
+    "evidence": "Vật ở 30.5 m chỉ có trung vị 0 điểm LiDAR (min 0, max cả track 3011, che khuất tia LiDAR 4/4 frame); cả v1 (0/4) và v2 đều bỏ sót 4 frame -> giới hạn cảm biến (SNS)."
+  },
+  {
+    "ep": "01-miss-L1104-0",
+    "root_cause": "MDL",
+    "evidence": "Hộp nhãn class 5 ở 25.5 m có trung vị 46 điểm LiDAR (min 6) trong 6 frame, nhãn ổn định (nhảy kích thước 0.22 m², nhảy hướng 22.0°); v1 khớp 5/6 frame nhưng v2 bỏ sót -> lỗi mô hình (MDL)."
+  },
+  {
+    "ep": "03-fp-P20146-22",
+    "root_cause": "PRC",
+    "evidence": "Xảy ra tại frame 22–24 (3 frame) nằm trong đoạn lệch đồng bộ ngay sau khoảng đứt dữ liệu, chồng cùng 87 episode khác trong cùng khung frame và cả v1 lẫn v2 đều lệch đồng loạt -> lỗi quy trình (PRC)."
+  },
+  {
+    "ep": "04-miss-L1249-19",
+    "root_cause": "SNS",
+    "evidence": "Vật ở 39.4 m chỉ có trung vị 0 điểm LiDAR (min 0, max cả track 1314, che khuất tia LiDAR 1/3 frame); cả v1 (0/3) và v2 đều bỏ sót 3 frame -> giới hạn cảm biến (SNS)."
+  },
+  {
+    "ep": "02-miss-L1319-39",
+    "root_cause": "MDL",
+    "evidence": "Hộp nhãn class 5 ở 23.9 m có trung vị 52 điểm LiDAR (min 12) trong 6 frame, nhãn ổn định (nhảy kích thước 0.27 m², nhảy hướng 16.0°); v1 khớp 4/6 frame nhưng v2 bỏ sót -> lỗi mô hình (MDL)."
+  },
+  {
+    "ep": "05-fp-P20456-26",
+    "root_cause": "MDL",
+    "evidence": "Dự đoán giả kéo dài 3 frame ở 9.0 m với trung vị 0 điểm LiDAR (min 0, score 0.41), v1 chỉ trùng 0/3 frame và không có cụm điểm tạo hình xe ổn định -> lỗi dương tính giả của mô hình (MDL)."
+  },
+  {
+    "ep": "03-fp-P20267-30",
+    "root_cause": "MDL",
+    "evidence": "Dự đoán giả kéo dài 3 frame ở 27.8 m với trung vị 0 điểm LiDAR (min 0, score 0.45), v1 chỉ trùng 0/3 frame và không có cụm điểm tạo hình xe ổn định -> lỗi dương tính giả của mô hình (MDL)."
+  }
+]
