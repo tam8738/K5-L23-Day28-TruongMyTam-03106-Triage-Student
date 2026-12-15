@@ -2,8 +2,6 @@
 
 Một trang. Chỉ ghi số tổng hợp; không dán ảnh, nhãn hay số liệu từng hộp của dữ liệu VinFast.
 
-> **Trạng thái bản nháp (Ánh, P4):** đã điền các phần có số đo của nhóm. Số liệu T2–T3 lấy từ `ket-qua/metrics_repro.md` và `ket-qua/slices.md` của Việt. `ket-qua/triage.json` đã hợp nhất 40/40: #1–14 và #28–40 lấy từ bản nhóm đã commit, #15–27 là phần của Ánh. Còn chờ: mục Căn cứ sửa nhãn (Tâm, P3, sau khi chốt `fixes.csv`) và Recall có trọng số theo class (Việt, P1).
-
 ## Kết luận ngắn (2 câu)
 
 Phần recall giảm từ v1 sang v2 là do mô hình chứ không do nhãn. Trên cùng bộ nhãn và cùng frame, v2 bỏ sót 245 hộp mà v1 đã khớp, và không khớp thêm được hộp nào mà v1 bỏ sót; 210/245 hộp mất thuộc class 5. Lỗi nhãn, mất điểm LiDAR theo vùng và lệch frame có thật, nhưng chúng làm cả hai bản lỗi như nhau, nên không giải thích được phần chênh lệch. Ý "v2 ổn định hơn ở xe lớn" cũng không đúng: với hộp nhãn dài từ 5,5 m, recall giữ nguyên 85,7% (263/307) ở cả hai bản, còn IDSW tăng từ 0 lên 3.
@@ -47,14 +45,16 @@ Tổng cộng **30/30 thao tác** trong `ket-qua/fixes.csv` (đã chốt và n�
 
 ## Recall có trọng số theo class
 
-*(Việt, P1, điền.)* Ghi trọng số dương của từng class nhãn và lý do chọn. Dùng cùng bộ trọng số cho v1 và v2.
+**Bộ trọng số dương theo class nhãn:** gán trọng số **`2`** cho `class 4` (xe hai bánh, trung vị `2,30 × 0,80 × 1,41 m`) và `class 5` (người đi bộ, trung vị `0,80 × 0,80 × 1,70 m`) vì đây là nhóm tham gia giao thông dễ tổn thương (VRU), bỏ sót gây rủi ro an toàn cao hơn; gán trọng số **`1`** cho các xe 4 bánh (`class 1–3`). Dùng cùng một bộ trọng số và cùng giao thức khớp (`BEV IoU >= 0,3`, tham lam, không xét class) cho cả `v1` và `v2`.
+
+*(Chi tiết theo class: `class 1` khớp `3808/4597` ở `v1` và `3787/4597` ở `v2`; `class 2` khớp `202/222` ở cả hai; `class 3` khớp `125/155` ở cả hai; `class 4` khớp `1107/1320` ở `v1` và `1093/1320` ở `v2`; `class 5` khớp `441/522` ở `v1` và `231/522` ở `v2`.)*
 
 | Phiên bản | Tổng trọng số hộp nhãn đã khớp | Tổng trọng số mọi hộp nhãn | Recall có trọng số |
-| --- | --- | --- | --- |
-| v1 | | | |
-| v2 | | | |
+| --- | ---: | ---: | --- |
+| v1 | 7231 (`3808×1 + 202×1 + 125×1 + 1107×2 + 441×2`) | 8658 (`4597×1 + 222×1 + 155×1 + 1320×2 + 522×2`) | **83,5%** (`83,52%`) |
+| v2 | 6762 (`3787×1 + 202×1 + 125×1 + 1093×2 + 231×2`) | 8658 | **78,1%** (`78,10%`) |
 
-So với recall thường, mức chênh lệch v1 → v2 thay đổi thế nào? Báo IDSW riêng: v1 = 49, v2 = 94 lần đổi ID (cách đếm của đội mô hình).
+**So với recall thường:** mức chênh lệch `v1 → v2` nới rộng từ **`−3,6 điểm %`** (`83,4% → 79,8%`) thành **`−5,4 điểm %`** (`83,5% → 78,1%`, nặng gấp ~1,5 lần) do `210/245` hộp bị `v2` bỏ sót rơi vào `class 5` (trọng số `2`). **Báo IDSW riêng:** `v1 = 49`, `v2 = 94` lần đổi ID theo giao thức đội mô hình (tăng `+45` lần; đếm ở frame liền kề `--consecutive-idsw` là `27 → 51`).
 
 ## Quyết định: Rework mô hình v2 — điều kiện: recall class 5 của v2 không thấp hơn v1 quá 2 điểm phần trăm, và IDSW không cao hơn v1, đo bằng cùng giao thức
 
